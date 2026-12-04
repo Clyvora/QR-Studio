@@ -1,0 +1,16 @@
+# Clyvora QR Studio
+
+> Clyvora QR Studio creates, styles, reads and exports QR codes in the browser. Standard creation and export do not require an account or send QR content to a server.
+
+## What you can do
+
+Create codes for websites, text, Wi-Fi credentials, contacts, email, phone, SMS, locations and calendar events. Customize patterns, corners, logos, frames and labels. Export PNG, SVG or PDF, or copy SVG source or a PNG image. Undo or redo edits and save codes or editable projects in the browser.
+
+Generate up to 100 codes from pasted lines or a single-column CSV. Decode a QR code from a local PNG, JPEG or WebP image; decoded links are not opened automatically. Test styled codes with the devices you expect to scan them. A QR code exposes its content to anyone who can scan it, so do not share codes containing sensitive data unintentionally.
+
+## Official links
+
+- [Open QR Studio](https://qr.clyvora.tech/): Create, design, read and export codes.
+- [QR Studio documentation](https://github.com/Clyvora/QR-Studio#readme): Browser features, formats and local setup.
+- [License](https://github.com/Clyvora/QR-Studio/blob/main/LICENSE): MIT license.
+- [Clyvora](https://www.clyvora.tech/): Other public tools.
