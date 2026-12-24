@@ -6,9 +6,15 @@ A `fetch`-based client for the QRCODE [REST API](./api). It has no dependencies 
 The SDK manages codes on a server. To generate QR images, use [`@qrcode/core`](./core).
 :::
 
+Clone [QR Studio](https://github.com/Clyvora/QR-Studio) and install the package from that folder:
+
 ```bash
-npm install @qrcode/sdk
+npm install /path/to/QR-Studio/packages/sdk
 ```
+
+::: warning
+The packages are not published on npm. `@qrcode/core` and `@qrcode/react` on npm belong to another project.
+:::
 
 ## Usage
 
@@ -17,20 +23,20 @@ Create an API key in the dashboard under **API keys**. The key is displayed only
 ```js
 import { QRCODE } from "@qrcode/sdk";
 
-const QRCODE = new QRCODE({
+const client = new QRCODE({
   baseUrl: "https://qr.example.com",
   apiKey: process.env.QRCODE_API_KEY, // "qrf_..."
 });
 
-const qr = await QRCODE.qrcodes.create({
+const qr = await client.qrcodes.create({
   name: "Website",
   kind: "dynamic",
   destination: "https://example.com",
 });
 console.log(qr.redirect_url); // encode and print this
 
-await QRCODE.qrcodes.update(qr.id, { destination: "https://example.com/summer" });
-const stats = await QRCODE.qrcodes.analytics(qr.id, { range: "30d" });
+await client.qrcodes.update(qr.id, { destination: "https://example.com/summer" });
+const stats = await client.qrcodes.analytics(qr.id, { range: "30d" });
 ```
 
 Request and response bodies use the API's snake_case field names.
@@ -66,7 +72,7 @@ Request and response bodies use the API's snake_case field names.
 | `request(method, path, { query, body })`, `paginate(path, query)` | Low-level access |
 
 ```js
-for await (const qr of QRCODE.qrcodes.listAll({ kind: "dynamic" })) {
+for await (const qr of client.qrcodes.listAll({ kind: "dynamic" })) {
   console.log(qr.name, qr.scan_count);
 }
 ```
@@ -79,7 +85,7 @@ Failed requests throw `QRCODEAPIError` with `status`, `code`, `message`, `fields
 import { QRCODEAPIError } from "@qrcode/sdk";
 
 try {
-  await QRCODE.qrcodes.create({ destination: "javascript:alert(1)" });
+  await client.qrcodes.create({ destination: "javascript:alert(1)" });
 } catch (e) {
   if (e instanceof QRCODEAPIError && e.code === "validation_failed") console.log(e.fields);
 }

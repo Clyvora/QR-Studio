@@ -2,9 +2,15 @@
 
 React components and hooks built on [`@qrcode/core`](./core). Codes are generated locally and rendered as `<svg>` elements (without `dangerouslySetInnerHTML`), and every core style option is supported.
 
+Clone [QR Studio](https://github.com/Clyvora/QR-Studio) and install the package from that folder:
+
 ```bash
-npm install @qrcode/react
+npm install /path/to/QR-Studio/packages/core /path/to/QR-Studio/packages/react
 ```
+
+::: warning
+The packages are not published on npm. `@qrcode/core` and `@qrcode/react` on npm belong to another project.
+:::
 
 Peer dependency: `react >= 17`. The package ships plain ES modules (no JSX, no build step).
 

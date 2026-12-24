@@ -37,7 +37,7 @@ export function SiteFooter() {
     <footer className="qr-footer">
       <div className="qr-footer-inner">
         <span>Made to be simple. Made to stay yours.</span>
-        <a href="https://github.com/Clyvora/QRCODE/blob/main/LICENSE" target="_blank" rel="noreferrer">License</a>
+        <a href="https://github.com/Clyvora/QR-Studio/blob/main/LICENSE" target="_blank" rel="noreferrer">License</a>
       </div>
     </footer>
   );

@@ -2,14 +2,20 @@
 
 QRCODE is a monorepo of components that can be used independently. Install only the parts you need.
 
-## npm packages
+## JavaScript packages
+
+Clone [QR Studio](https://github.com/Clyvora/QR-Studio) and install a package from that folder. Replace `/path/to` with the place where you cloned it.
+
+::: warning
+The packages are not published on npm. `@qrcode/core` and `@qrcode/react` on npm belong to another project.
+:::
 
 | Package | Install | Requirements |
 | --- | --- | --- |
-| [`@qrcode/core`](./core) | `npm install @qrcode/core` | Node.js 18+ or a modern browser |
-| [`@qrcode/react`](./react) | `npm install @qrcode/react` | React 17+ |
-| [`@qrcode/cli`](./cli) | `npm install -g @qrcode/cli` | Node.js 18+ |
-| [`@qrcode/sdk`](./sdk) | `npm install @qrcode/sdk` | Any runtime with `fetch` (Node.js 18+, Deno, Bun, browsers) |
+| [`@qrcode/core`](./core) | `npm install /path/to/QR-Studio/packages/core` | Node.js 18+ or a modern browser |
+| [`@qrcode/react`](./react) | `npm install /path/to/QR-Studio/packages/core /path/to/QR-Studio/packages/react` | React 17+ |
+| [`@qrcode/cli`](./cli) | [Run it from the repository](./cli) | Node.js 18+ |
+| [`@qrcode/sdk`](./sdk) | `npm install /path/to/QR-Studio/packages/sdk` | Any runtime with `fetch` (Node.js 18+, Deno, Bun, browsers) |
 
 All packages are ES modules with TypeScript definitions and require no build step. `@qrcode/core` has no runtime dependencies.
 

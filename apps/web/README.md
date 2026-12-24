@@ -59,6 +59,6 @@ src/
 
 | Variable          | Default                               | Purpose                          |
 | ----------------- | ------------------------------------- | -------------------------------- |
-| `VITE_REPO_URL`   | `https://github.com/Clyvora/QRCODE`  | GitHub links                     |
+| `VITE_REPO_URL`   | `https://github.com/Clyvora/QR-Studio`| GitHub links                     |
 | `VITE_DOCS_URL`   | repo `apps/docs` folder               | Documentation links              |
 | `QRCODE_API_URL` | `http://localhost:8080`               | Dev-server proxy target          |
