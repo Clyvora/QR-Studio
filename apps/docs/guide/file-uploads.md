@@ -2,7 +2,7 @@
 
 A dynamic code can serve a file instead of redirecting to a URL. This is useful for sharing a menu, flyer or document that isn't published anywhere else.
 
-File uploads are **off by default**. The server only accepts uploads after an administrator turns them on, and the hosted Studio on GitHub Pages never offers them because it has no server.
+File uploads are **off by default**. The server only accepts uploads after an administrator turns them on, and the [hosted Studio](https://qr.clyvora.tech/studio) never offers them because it has no server.
 
 ## Enabling uploads
 

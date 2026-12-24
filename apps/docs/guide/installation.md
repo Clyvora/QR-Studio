@@ -64,4 +64,4 @@ npm install
 VITE_STATIC_ONLY=true npm run build
 ```
 
-`VITE_STATIC_ONLY=true` disables all server features. Without it, the app looks for a server at `/api/v1` and hides the dashboard if none responds. Set `VITE_BASE` when the app is served from a subdirectory (for example `VITE_BASE=/QRCODE/`). The app uses client-side routing, so configure the host to serve `index.html` for unknown paths. [GitHub Pages](./github-pages) describes a working setup.
+`VITE_STATIC_ONLY=true` disables all server features. Without it, the app looks for a server at `/api/v1` and hides the dashboard if none responds. Set `VITE_BASE` when the app is served from a subdirectory (for example `VITE_BASE=/QRCODE/`). The app uses client-side routing, so configure the host to serve `index.html` for unknown paths.

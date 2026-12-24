@@ -26,7 +26,7 @@ Dynamic:  QR code ──► /r/menu ──► current destination (editable)
 
 ## Hosted Studio
 
-A static build of the Studio is published on GitHub Pages at <https://github.com/Clyvora/QRCODE/>. It is the same application with server features turned off: codes are generated and exported locally, but dynamic codes, accounts and analytics are not available. For those, run a QRCODE server. See [GitHub Pages](./github-pages) for how the deployment works.
+A static build of the Studio is published at <https://qr.clyvora.tech/studio>. It is the same application with server features turned off: codes are generated and exported locally, but dynamic codes, accounts and analytics are not available. For those, run a QRCODE server. See [Self-hosting](./self-hosting).
 
 ## Quick examples
 
