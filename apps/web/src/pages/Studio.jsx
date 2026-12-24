@@ -299,6 +299,7 @@ export default function Studio() {
         accept="application/json,.json"
         ref={importRef}
         className="sr-only"
+        tabIndex={-1}
         aria-label="Import project"
         onChange={(event) => {
           importProject(event.target.files?.[0]);
