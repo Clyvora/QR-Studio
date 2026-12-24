@@ -1,59 +1,37 @@
 import { useRef, useState } from "react";
-import { QRCode } from "@qrcode/react";
 import {
-  ArrowLeft,
-  ArrowRight,
   ArrowDownToLine,
   Check,
   ChevronDown,
   Copy,
   FileUp,
   Folder,
-  LockKeyhole,
+  Image,
+  Layers,
+  Plus,
   Redo2,
   Save,
   ScanLine,
   SlidersHorizontal,
   Undo2,
-  X,
 } from "lucide-react";
 import { ContentForm } from "./ContentForm.jsx";
 import { DesignPanel } from "./DesignPanel.jsx";
+import { Stage, StyleTile } from "./Stage.jsx";
+import { ThemeToggle } from "./ThemeToggle.jsx";
 import { ColorField, Switch } from "../ui/controls.jsx";
 import { Dialog } from "../ui/overlay.jsx";
 import { QR_TYPE_DEFS } from "../../lib/qrTypes.js";
-import { designToOptions } from "../../lib/design.js";
 import { MONO_STYLES, applyMonoStyle } from "../../lib/monoStyles.js";
 import "../../styles/mono-studio.css";
 
-function StyleTile({ style, active, onClick }) {
-  return (
-    <button
-      type="button"
-      className={"mono-style-tile" + (active ? " selected" : "")}
-      aria-pressed={active}
-      onClick={onClick}
-    >
-      <QRCode
-        value="https://clyvora.tech"
-        {...designToOptions(style.design)}
-        size={180}
-        aria-hidden="true"
-      />
-      <span>{style.name}</span>
-    </button>
-  );
-}
+const HEADLINE = ["Make", "a", "QR", "code", "that", "looks", "like", "yours."];
+const COLLECTIONS = ["all", "clean", "dots", "frames", "captions"];
 
 function PatternChoice({ value, active, onClick, label, corner = false }) {
   return (
-    <button
-      type="button"
-      className={"mono-option" + (active ? " selected" : "")}
-      aria-pressed={active}
-      onClick={onClick}
-    >
-      <span aria-hidden="true" className={(corner ? "mono-corner " : "mono-pattern ") + value}>
+    <button type="button" className="shape-option" aria-pressed={active} onClick={onClick}>
+      <span aria-hidden="true" className={(corner ? "shape-corner " : "shape-pattern ") + value}>
         {corner ? (
           <i />
         ) : (
@@ -70,47 +48,42 @@ function PatternChoice({ value, active, onClick, label, corner = false }) {
   );
 }
 
+function Brand({ onClick }) {
+  return (
+    <button type="button" className="studio-brand" onClick={onClick} aria-label="QR Studio home">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <rect width="44" height="44" rx="12" className="brand-tile" />
+        <g fill="none" stroke="#fff" strokeWidth="3">
+          <rect x="10.5" y="10.5" width="9" height="9" rx="2.5" />
+          <rect x="24.5" y="10.5" width="9" height="9" rx="2.5" />
+          <rect x="10.5" y="24.5" width="9" height="9" rx="2.5" />
+        </g>
+        <g fill="#fff" className="brand-dots">
+          <rect x="23" y="23" width="5" height="5" rx="1.4" />
+          <rect x="30" y="23" width="5" height="5" rx="1.4" />
+          <rect x="23" y="30" width="5" height="5" rx="1.4" />
+          <rect x="30" y="30" width="5" height="5" rx="1.4" />
+        </g>
+      </svg>
+      <span>QR Studio</span>
+    </button>
+  );
+}
+
 export default function MonoStudio({ state: s, actions: a }) {
   const [customizing, setCustomizing] = useState(false);
   const [tab, setTab] = useState("style");
-  const [more, setMore] = useState(false);
   const [stylesOpen, setStylesOpen] = useState(false);
   const [styleSearch, setStyleSearch] = useState("");
-  const [styleCategory, setStyleCategory] = useState("all");
-  const visibleStyles = MONO_STYLES.filter(
-    (style) =>
-      (styleCategory === "all" ||
-        (styleCategory === "new" ? style.isNew : style.category === styleCategory)) &&
-      style.name.toLowerCase().includes(styleSearch.trim().toLowerCase()),
-  );
+  const [collection, setCollection] = useState("all");
   const customizeRef = useRef(null);
   const doneRef = useRef(null);
-  const {
-    project,
-    options,
-    ready,
-    shownError,
-    renderError,
-    reliability,
-    mode,
-    touched,
-    history,
-    format,
-    size,
-    busy,
-    copied,
-    saved,
-    batch,
-    batchType,
-    batchProgress,
-    scanResult,
-    scanImage,
-    scanError,
-    scanBusy,
-    scanCopy,
-  } = s;
-  const { type, values, design, name } = project;
+  const { ready, reliability, mode, history, format, busy } = s;
+  const { type, values, design, name } = s.project;
+  const view = customizing ? "design" : mode;
+
   const setDesign = (patch) => a.change({ design: { ...design, preset: "custom", ...patch } });
+  const setColors = (patch) => a.change({ design: { ...design, ...patch } });
   const selectStyle = (style) => a.change({ design: applyMonoStyle(design, style) });
   const enterCustomize = () => {
     setCustomizing(true);
@@ -121,57 +94,34 @@ export default function MonoStudio({ state: s, actions: a }) {
     setCustomizing(false);
     requestAnimationFrame(() => customizeRef.current?.focus());
   };
-  const changeMode = (next) => {
+  const go = (next) => {
     setCustomizing(false);
     a.setMode(next);
   };
-  const quickStyles = MONO_STYLES.slice(0, 5);
-  const preview = (large = false) => (
-    <div className={"mono-preview" + (large ? " large" : "")}>
-      <div className={"mono-paper" + (!ready ? " incomplete" : "")}>
-        <QRCode
-          {...options}
-          value={s.payload || "https://example.com"}
-          logo={ready ? options.logo : null}
-          size={720}
-          className="mono-qr"
-          title={ready ? "Your QR code" : "Example QR code"}
-        />
-      </div>
-      {large && (
-        <p className="mono-preview-caption">
-          <span className="mono-circle-check">
-            <Check size={15} />
-          </span>
-          Preview updates as you edit
-        </p>
-      )}
-      {!large && (
-        <p className="mono-live">
-          <i />
-          LIVE PREVIEW
-        </p>
-      )}
-    </div>
+
+  const visibleStyles = MONO_STYLES.filter(
+    (style) =>
+      (collection === "all" || style.category === collection) &&
+      style.name.toLowerCase().includes(styleSearch.trim().toLowerCase()),
   );
+
   const formats = (
-    <div className="mono-formats" role="group" aria-label="Export format">
-      {["png", "svg", "pdf"].map((item) => (
-        <button
-          type="button"
-          key={item}
-          aria-pressed={format === item}
-          onClick={() => a.setFormat(item)}
-        >
-          {item.toUpperCase()}
-        </button>
-      ))}
-      <label className="sr-only" htmlFor="mono-size">
-        Export size
-      </label>
+    <div className="format-row">
+      <div className="format-tabs" role="group" aria-label="File type">
+        {["png", "svg", "pdf"].map((item) => (
+          <button
+            type="button"
+            key={item}
+            aria-pressed={format === item}
+            onClick={() => a.setFormat(item)}
+          >
+            {item.toUpperCase()}
+          </button>
+        ))}
+      </div>
       <select
-        id="mono-size"
-        value={size}
+        aria-label="Size"
+        value={s.size}
         onChange={(event) => a.setSize(Number(event.target.value))}
       >
         {[256, 512, 1200, 2048, 4096].map((value) => (
@@ -182,530 +132,470 @@ export default function MonoStudio({ state: s, actions: a }) {
       </select>
     </div>
   );
+
   const status = (
-    <div className={"mono-feedback" + (!ready ? " incomplete" : "")} aria-live="polite">
-      {ready ? <Check size={15} /> : <span aria-hidden="true">—</span>}
+    <p className={"studio-status" + (ready ? " is-ready" : "")} aria-live="polite">
+      {ready && reliability?.level === "good" && <Check size={16} aria-hidden="true" />}
       <span>
         {!ready
-          ? shownError?.message || renderError?.message || "Add your details to create a code."
+          ? s.shownError?.message || s.renderError?.message || "Fill this in to make your code."
           : reliability?.level !== "good"
             ? "Review your design before sharing."
             : "Your code is ready."}
       </span>
+    </p>
+  );
+
+  const historyButtons = (
+    <div className="studio-history">
+      <button
+        type="button"
+        className="studio-round"
+        onClick={a.undo}
+        disabled={!history.past.length}
+        aria-label="Undo"
+        title="Undo"
+      >
+        <Undo2 size={18} />
+      </button>
+      <button
+        type="button"
+        className="studio-round"
+        onClick={a.redo}
+        disabled={!history.future.length}
+        aria-label="Redo"
+        title="Redo"
+      >
+        <Redo2 size={18} />
+      </button>
     </div>
   );
-  const brand = (
-    <button
-      className="mono-brand"
-      onClick={() => {
-        leaveCustomize();
-        a.setMode("create");
-      }}
-      aria-label="QR Studio home"
-    >
-      <span className="mono-mark" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-      </span>
-      <strong>qr studio</strong>
-      <span>by Clyvora</span>
-    </button>
-  );
-  return (
-    <>
-      <header className="mono-header">
-        {brand}
-        {customizing ? (
-          <>
-            <h1>Customize your code</h1>
-            <button ref={doneRef} className="mono-button black" onClick={leaveCustomize}>
-              <Check size={18} />
-              Done customizing
-            </button>
-          </>
-        ) : (
-          <nav aria-label="Workspace">
-            <button className="mono-text-button" onClick={a.openLibrary}>
-              <Folder size={20} />
-              My codes{saved.length > 0 && <small>{saved.length}</small>}
-            </button>
-            <button
-              className="mono-text-button"
-              onClick={() => changeMode(mode === "scan" ? "create" : "scan")}
-            >
-              <ScanLine size={20} />
-              {mode === "scan" ? "Create a code" : "Scan a code"}
-            </button>
-          </nav>
-        )}
-      </header>
 
-      {customizing ? (
-        <>
-          <div className="mono-workspace-bar">
-            <button onClick={leaveCustomize}>
-              <ArrowLeft size={18} />
-              Back to your code
-            </button>
-            <span className="mono-divider" />
-            <label className="sr-only" htmlFor="mono-project-name">
-              Project name
-            </label>
-            <input
-              id="mono-project-name"
-              value={name}
-              maxLength={80}
-              onChange={(event) => a.change({ name: event.target.value })}
-            />
-            <span className="mono-live-changes">Changes applied live</span>
-            <div className="mono-history">
-              <button disabled={!history.past.length} onClick={a.undo}>
-                <Undo2 size={16} />
-                Undo
-              </button>
-              <button disabled={!history.future.length} onClick={a.redo}>
-                <Redo2 size={16} />
-                Redo
-              </button>
-            </div>
-          </div>
-          <div className="mono-custom-grid">
-            <section className="mono-canvas" aria-label="Live preview">
-              {preview(true)}
-              <div className="mono-starting-points">
-                <div>
-                  <h2>Choose a starting point</h2>
-                  <button onClick={() => setStylesOpen(true)}>
-                    View all {MONO_STYLES.length}
-                    <ArrowRight size={14} />
-                  </button>
-                </div>
-                <div className="mono-style-row">
-                  {quickStyles.map((style) => (
-                    <StyleTile
-                      key={style.id}
-                      style={style}
-                      active={design.preset === style.id}
-                      onClick={() => selectStyle(style)}
-                    />
-                  ))}
-                </div>
-              </div>
-            </section>
-            <aside className="mono-inspector" aria-label="Customize settings">
-              <div className="mono-inspector-tabs" role="group" aria-label="Design sections">
-                {["style", "logo", "frame"].map((value) => (
-                  <button key={value} aria-pressed={tab === value} onClick={() => setTab(value)}>
-                    {value.charAt(0).toUpperCase() + value.slice(1)}
-                  </button>
+  const create = (
+    <>
+      <h1 className="studio-title" aria-label={HEADLINE.join(" ")}>
+        {HEADLINE.map((word, index) => (
+          <span key={word} aria-hidden="true">
+            <span className="word">
+              <span style={{ animationDelay: index * 55 + "ms" }}>{word}</span>
+            </span>{" "}
+          </span>
+        ))}
+      </h1>
+      <div className="type-picker" role="group" aria-label="What the code opens">
+        {QR_TYPE_DEFS.map(({ id, label, icon: Icon }) => (
+          <button
+            type="button"
+            key={id}
+            aria-pressed={type === id}
+            onClick={() => type !== id && a.switchType(id)}
+          >
+            <Icon size={17} aria-hidden="true" />
+            {id === "url" ? "Link" : label}
+          </button>
+        ))}
+      </div>
+      <div className="studio-form" key={type}>
+        <ContentForm
+          type={type}
+          values={values}
+          onChange={(next) => a.change({ values: next })}
+          error={s.shownError}
+          touched={s.touched}
+          onBlur={a.touch}
+        />
+      </div>
+      <div className="status-row">
+        {status}
+        {historyButtons}
+      </div>
+      <div className="studio-actions">
+        <button
+          type="button"
+          className="studio-button is-primary"
+          disabled={!ready || busy}
+          onClick={a.exportCode}
+        >
+          <ArrowDownToLine size={19} aria-hidden="true" />
+          {busy ? "Preparing…" : "Download " + format.toUpperCase()}
+        </button>
+        <button type="button" ref={customizeRef} className="studio-button" onClick={enterCustomize}>
+          <SlidersHorizontal size={18} aria-hidden="true" />
+          Customize
+        </button>
+        {formats}
+      </div>
+      <div className="studio-more">
+        <button type="button" onClick={a.openSave}>
+          <Save size={17} aria-hidden="true" />
+          Save to my codes
+        </button>
+        <button type="button" disabled={!ready} onClick={() => a.copy(true)}>
+          <Image size={17} aria-hidden="true" />
+          Copy image
+        </button>
+        <button type="button" disabled={!ready} onClick={() => a.copy(false)}>
+          <Copy size={17} aria-hidden="true" />
+          Copy SVG
+        </button>
+        <button type="button" onClick={a.downloadProject}>
+          <ArrowDownToLine size={17} aria-hidden="true" />
+          Save project file
+        </button>
+        <button type="button" onClick={a.openImport}>
+          <FileUp size={17} aria-hidden="true" />
+          Open project file
+        </button>
+      </div>
+    </>
+  );
+
+  const customize = (
+    <>
+      <div className="design-head">
+        <h1 className="studio-title is-small">Customize your code</h1>
+        <button
+          type="button"
+          ref={doneRef}
+          className="studio-button is-primary"
+          onClick={leaveCustomize}
+        >
+          Done customizing
+        </button>
+      </div>
+      <div className="design-bar">
+        <label htmlFor="studio-name">File name</label>
+        <input
+          id="studio-name"
+          value={name}
+          maxLength={80}
+          onChange={(event) => a.change({ name: event.target.value })}
+        />
+        {historyButtons}
+      </div>
+      <div className="design-tabs" role="group" aria-label="Design sections">
+        {[
+          ["style", "Shape and color"],
+          ["logo", "Logo"],
+          ["frame", "Frame"],
+        ].map(([value, label]) => (
+          <button
+            type="button"
+            key={value}
+            aria-pressed={tab === value}
+            onClick={() => setTab(value)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {(!ready || reliability?.warnings?.length > 0) && (
+        <div className="design-warnings">
+          {status}
+          {reliability?.warnings?.map((item) => (
+            <p key={item.code}>{item.message}</p>
+          ))}
+        </div>
+      )}
+      <div className="design-body" key={tab}>
+        {tab === "style" ? (
+          <>
+            <section>
+              <h2>Pattern</h2>
+              <div className="shape-options" role="group" aria-label="Pattern">
+                {[
+                  ["square", "Square"],
+                  ["soft", "Soft"],
+                  ["rounded", "Rounded"],
+                  ["dots", "Dots"],
+                ].map(([value, label]) => (
+                  <PatternChoice
+                    key={value}
+                    value={value}
+                    label={label}
+                    active={design.moduleStyle === value}
+                    onClick={() => setDesign({ moduleStyle: value })}
+                  />
                 ))}
               </div>
-              <h2>
-                {tab === "style"
-                  ? "The little details"
-                  : tab === "logo"
-                    ? "Make it recognizable"
-                    : "Give it a little context"}
-              </h2>
-              {tab === "style" ? (
-                <>
-                  <section className="mono-setting">
-                    <h3>Pattern</h3>
-                    <div className="mono-options" role="group" aria-label="Pattern">
-                      {[
-                        ["square", "Square"],
-                        ["soft", "Soft"],
-                        ["rounded", "Rounded"],
-                        ["dots", "Dots"],
-                      ].map(([value, label]) => (
-                        <PatternChoice
-                          key={value}
-                          value={value}
-                          label={label}
-                          active={design.moduleStyle === value}
-                          onClick={() => setDesign({ moduleStyle: value })}
-                        />
-                      ))}
-                    </div>
-                  </section>
-                  <section className="mono-setting">
-                    <h3>Corners</h3>
-                    <div className="mono-options three" role="group" aria-label="Corners">
-                      {[
-                        ["square", "Square"],
-                        ["rounded", "Rounded"],
-                        ["circle", "Circle"],
-                      ].map(([value, label]) => (
-                        <PatternChoice
-                          key={value}
-                          value={value}
-                          label={label}
-                          corner
-                          active={design.cornerStyle === value && design.cornerDotStyle === value}
-                          onClick={() => setDesign({ cornerStyle: value, cornerDotStyle: value })}
-                        />
-                      ))}
-                    </div>
-                  </section>
-                  <section className="mono-setting">
-                    <h3>Code &amp; background</h3>
-                    <div className="mono-color-pair">
-                      <ColorField
-                        label="Code color"
-                        value={design.foreground}
-                        onChange={(value) => setDesign({ foreground: value })}
-                      />
-                      <ColorField
-                        label="Background"
-                        value={design.background}
-                        onChange={(value) => setDesign({ background: value, transparent: false })}
-                      />
-                    </div>
-                    <p className="mono-setting-hint">Black on white keeps things clear.</p>
-                    <div className="mono-transparency">
-                      <Switch
-                        label="Transparent background"
-                        checked={design.transparent}
-                        onChange={(value) => setDesign({ transparent: value })}
-                      />
-                    </div>
-                  </section>
-                  <details className="mono-advanced">
-                    <summary>
-                      Spacing &amp; scan settings
-                      <ChevronDown size={17} />
-                    </summary>
-                    <DesignPanel
-                      sections={["Corners", "Advanced"]}
-                      design={design}
-                      onChange={(next) => a.change({ design: next })}
-                      onNotice={a.notice}
-                    />
-                  </details>
-                </>
-              ) : (
-                <DesignPanel
-                  key={tab}
-                  sections={tab === "logo" ? ["Logo"] : ["Frame & label"]}
-                  design={design}
-                  onChange={(next) => a.change({ design: next })}
-                  onNotice={a.notice}
-                />
-              )}
-              {(!ready || reliability?.warnings?.length > 0) && (
-                <div className="mono-design-warnings">
-                  {status}
-                  {reliability?.warnings?.map((item) => (
-                    <p key={item.code}>{item.message}</p>
-                  ))}
-                </div>
-              )}
-              <p className="mono-local-note">
-                <LockKeyhole size={17} />
-                Your content stays on this device.
-              </p>
-            </aside>
-          </div>
-        </>
-      ) : mode === "create" ? (
-        <>
-          <section className="mono-create" aria-labelledby="mono-create-heading">
-            <div className="mono-create-heading">
-              <p className="mono-eyebrow">A LITTLE SOMETHING TO SHARE</p>
-              <h1 id="mono-create-heading">What do you want to share?</h1>
-              <p>A link, a Wi-Fi network, a little something.</p>
-            </div>
-            <div className="mono-create-grid">
-              <div className="mono-create-controls">
-                <div className="mono-type-tabs" role="group" aria-label="Content type">
-                  {["url", "wifi", "vcard"].map((id) => (
-                    <button
-                      key={id}
-                      aria-pressed={type === id}
-                      onClick={() => {
-                        a.switchType(id);
-                        setMore(false);
-                      }}
-                    >
-                      {id === "url" ? "Link" : id === "wifi" ? "Wi-Fi" : "Contact"}
-                    </button>
-                  ))}
-                  <button aria-expanded={more} onClick={() => setMore(!more)}>
-                    More
-                    <ChevronDown size={16} />
-                  </button>
-                </div>
-                {more && (
-                  <div className="mono-more-types">
-                    {QR_TYPE_DEFS.filter((item) => !["url", "wifi", "vcard"].includes(item.id)).map(
-                      ({ id, label, icon: Icon }) => (
-                        <button
-                          key={id}
-                          aria-pressed={type === id}
-                          onClick={() => a.switchType(id)}
-                        >
-                          <Icon size={16} />
-                          {label}
-                        </button>
-                      ),
-                    )}
-                  </div>
-                )}
-                {!["url", "wifi", "vcard"].includes(type) && (
-                  <p className="mono-selected-type">
-                    Sharing {QR_TYPE_DEFS.find((item) => item.id === type).label.toLowerCase()}
-                  </p>
-                )}
-                <div className="mono-content-form">
-                  <ContentForm
-                    key={type}
-                    type={type}
-                    values={values}
-                    onChange={(next) => a.change({ values: next })}
-                    error={shownError}
-                    touched={touched}
-                    onBlur={a.touch}
+            </section>
+            <section>
+              <h2>Corners</h2>
+              <div className="shape-options is-three" role="group" aria-label="Corners">
+                {[
+                  ["square", "Square"],
+                  ["rounded", "Rounded"],
+                  ["circle", "Circle"],
+                ].map(([value, label]) => (
+                  <PatternChoice
+                    key={value}
+                    value={value}
+                    label={label}
+                    corner
+                    active={design.cornerStyle === value && design.cornerDotStyle === value}
+                    onClick={() => setDesign({ cornerStyle: value, cornerDotStyle: value })}
                   />
-                </div>
-                {status}
-                <div className="mono-main-actions">
-                  <button ref={customizeRef} className="mono-button" onClick={enterCustomize}>
-                    <SlidersHorizontal size={20} />
-                    Customize
-                  </button>
-                  <button
-                    className="mono-button black"
-                    disabled={!ready || busy}
-                    onClick={a.exportCode}
-                    aria-label={"Download " + format.toUpperCase()}
-                  >
-                    <ArrowDownToLine size={21} />
-                    {busy ? "Preparing…" : "Download QR"}
-                  </button>
-                </div>
-                {formats}
-                <div className="mono-secondary-actions">
-                  <button onClick={a.openSave}>
-                    <Save size={14} />
-                    Save
-                  </button>
-                  <button disabled={!ready} onClick={() => a.copy(false)}>
-                    <Copy size={14} />
-                    {copied ? "Copied" : "Copy SVG"}
-                  </button>
-                  <button disabled={!ready} onClick={() => a.copy(true)}>
-                    <Copy size={14} />
-                    Copy image
-                  </button>
-                  <button onClick={a.openImport}>
-                    <FileUp size={14} />
-                    Open project
-                  </button>
-                  <button onClick={a.downloadProject}>
-                    <ArrowDownToLine size={14} />
-                    Project file
-                  </button>
-                  <button
-                    onClick={a.undo}
-                    disabled={!history.past.length}
-                    aria-label="Undo"
-                    title="Undo"
-                  >
-                    <Undo2 size={15} />
-                  </button>
-                  <button
-                    onClick={a.redo}
-                    disabled={!history.future.length}
-                    aria-label="Redo"
-                    title="Redo"
-                  >
-                    <Redo2 size={15} />
-                  </button>
-                </div>
+                ))}
               </div>
-              {preview()}
-            </div>
-          </section>
-        </>
-      ) : (
-        <section className="mono-tool-screen">
-          <button className="mono-text-button" onClick={() => changeMode("create")}>
-            <ArrowLeft size={18} />
-            Back to your code
+            </section>
+            <section>
+              <h2>Color</h2>
+              <div className="color-pair">
+                <ColorField
+                  label="Code color"
+                  value={design.foreground}
+                  onChange={(value) => setColors({ foreground: value })}
+                />
+                <ColorField
+                  label="Background"
+                  value={design.background}
+                  onChange={(value) => setColors({ background: value, transparent: false })}
+                />
+              </div>
+              <p className="studio-hint">
+                Phones read a dark code on a light background most easily.
+              </p>
+              <Switch
+                label="Transparent background"
+                checked={design.transparent}
+                onChange={(value) => setColors({ transparent: value })}
+              />
+            </section>
+            <details className="design-advanced">
+              <summary>
+                Margin and scan settings
+                <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <DesignPanel
+                sections={["Corners", "Advanced"]}
+                design={design}
+                onChange={(next) => a.change({ design: next })}
+                onNotice={a.notice}
+              />
+            </details>
+          </>
+        ) : (
+          <DesignPanel
+            sections={tab === "logo" ? ["Logo"] : ["Frame & label"]}
+            design={design}
+            onChange={(next) => a.change({ design: next })}
+            onNotice={a.notice}
+          />
+        )}
+      </div>
+    </>
+  );
+
+  const batch = (
+    <>
+      <h1 className="studio-title is-small">Make up to 100 codes at once</h1>
+      <p className="studio-lead">
+        Put one link or one text on each line. Every code gets the design you see here.
+      </p>
+      <div className="tool-form">
+        <label>
+          What are you adding?
+          <select value={s.batchType} onChange={(event) => a.setBatchType(event.target.value)}>
+            <option value="url">Links</option>
+            <option value="text">Text</option>
+          </select>
+        </label>
+        <label>
+          One per line
+          <textarea
+            rows={8}
+            maxLength={300000}
+            spellCheck={false}
+            value={s.batch}
+            onChange={(event) => a.setBatch(event.target.value)}
+          />
+        </label>
+        <label className="studio-button file-button">
+          <FileUp size={18} aria-hidden="true" />
+          Import a CSV or text file
+          <input
+            type="file"
+            accept=".csv,.txt,text/plain,text/csv"
+            onChange={(event) => {
+              a.importBatch(event.target.files?.[0]);
+              event.target.value = "";
+            }}
+          />
+        </label>
+        <div className="studio-actions">
+          <button
+            type="button"
+            className="studio-button is-primary"
+            disabled={busy || !s.batch.trim()}
+            onClick={a.batchCodes}
+          >
+            <ArrowDownToLine size={19} aria-hidden="true" />
+            {s.batchProgress || "Download as ZIP"}
           </button>
-          <div className="mono-tool-grid">
-            <div>
-              <p className="mono-eyebrow">
-                {mode === "batch" ? "BATCH CREATION" : "IMAGE SCANNER"}
-              </p>
-              <h1>{mode === "batch" ? "One style. Many codes." : "See what’s inside."}</h1>
-              <p className="mono-tool-description">
-                {mode === "batch"
-                  ? "One link or text value per row. Your current design applies to every code."
-                  : "Read a QR image on your device. Nothing opens automatically."}
-              </p>
-              {mode === "batch" ? (
-                <div className="mono-tool-form">
-                  <label>
-                    Content type
-                    <select
-                      value={batchType}
-                      onChange={(event) => a.setBatchType(event.target.value)}
-                    >
-                      <option value="url">Website links</option>
-                      <option value="text">Plain text</option>
-                    </select>
-                  </label>
-                  <label>
-                    One value per row
-                    <textarea
-                      rows={8}
-                      maxLength={300000}
-                      value={batch}
-                      onChange={(event) => a.setBatch(event.target.value)}
-                    />
-                  </label>
-                  <label className="mono-upload-button">
-                    <FileUp size={17} />
-                    Import CSV
-                    <input
-                      type="file"
-                      accept=".csv,.txt,text/plain,text/csv"
-                      onChange={(event) => {
-                        a.importBatch(event.target.files?.[0]);
-                        event.target.value = "";
-                      }}
-                    />
-                  </label>
-                  {formats}
-                  <button
-                    className="mono-button black"
-                    disabled={busy || !batch.trim()}
-                    onClick={a.batchCodes}
-                  >
-                    <ArrowDownToLine size={18} />
-                    {batchProgress || "Download batch ZIP"}
-                  </button>
-                  <p>Up to 100 codes. PNG batch images are limited to 2048 px.</p>
-                  <button
-                    className="mono-text-button"
-                    onClick={() => {
-                      a.setMode("create");
-                      enterCustomize();
-                    }}
-                  >
-                    Customize batch style
-                    <ArrowRight size={15} />
-                  </button>
-                </div>
-              ) : (
-                <div className="mono-tool-form">
-                  <label className="mono-scan-upload">
-                    <ScanLine size={35} />
-                    <strong>{scanBusy ? "Reading your image…" : "Choose a QR image"}</strong>
-                    <span>PNG, JPEG or WebP · up to 10 MB</span>
-                    <input
-                      type="file"
-                      disabled={scanBusy}
-                      accept="image/png,image/jpeg,image/webp"
-                      onChange={(event) => {
-                        a.scan(event.target.files?.[0]);
-                        event.target.value = "";
-                      }}
-                    />
-                  </label>
-                  {scanError && <p role="alert">{scanError}</p>}
-                  {scanResult && (
-                    <>
-                      <label>
-                        Decoded content
-                        <textarea readOnly value={scanResult} rows={4} />
-                      </label>
-                      <button className="mono-button" onClick={a.copyScan}>
-                        <Copy size={17} />
-                        {scanCopy ? "Copied" : "Copy content"}
-                      </button>
-                      <button
-                        className="mono-button black"
-                        onClick={() => {
-                          a.change({ type: "text", values: { text: scanResult } });
-                          changeMode("create");
-                        }}
-                      >
-                        Create a code from this
-                        <ArrowRight size={17} />
-                      </button>
-                    </>
-                  )}
-                </div>
-              )}
-            </div>
-            <div className="mono-tool-preview">
-              {mode === "scan" && scanImage ? (
-                <img src={scanImage} alt="Selected QR image" />
-              ) : (
-                preview(true)
-              )}
+          <button
+            type="button"
+            className="studio-button"
+            onClick={() => {
+              a.setMode("create");
+              enterCustomize();
+            }}
+          >
+            <SlidersHorizontal size={18} aria-hidden="true" />
+            Customize
+          </button>
+          {formats}
+        </div>
+        <p className="studio-hint">PNG files in a ZIP are at most 2048 px wide.</p>
+      </div>
+    </>
+  );
+
+  const scan = (
+    <>
+      <h1 className="studio-title is-small">See what’s in a QR code</h1>
+      <p className="studio-lead">
+        Choose a photo or screenshot with a code in it. QR Studio reads it on your device and never
+        opens a link by itself.
+      </p>
+      <div className="tool-form">
+        <label className="scan-drop">
+          <ScanLine size={30} aria-hidden="true" />
+          <strong>{s.scanBusy ? "Reading your image…" : "Choose an image or drop it here"}</strong>
+          <span>PNG, JPEG or WebP, up to 10 MB</span>
+          <input
+            type="file"
+            aria-label="Choose an image with a QR code"
+            disabled={s.scanBusy}
+            accept="image/png,image/jpeg,image/webp"
+            onChange={(event) => {
+              a.scan(event.target.files?.[0]);
+              event.target.value = "";
+            }}
+          />
+        </label>
+        {s.scanError && (
+          <p role="alert" className="scan-error">
+            {s.scanError}
+          </p>
+        )}
+        {s.scanResult && (
+          <div className="scan-result">
+            <label>
+              This is in the code
+              <textarea readOnly value={s.scanResult} rows={4} />
+            </label>
+            <div className="studio-actions">
+              <button
+                type="button"
+                className="studio-button is-primary"
+                onClick={() => {
+                  a.change({ type: "text", values: { text: s.scanResult } });
+                  go("create");
+                }}
+              >
+                <Plus size={19} aria-hidden="true" />
+                Make a code from this
+              </button>
+              <button type="button" className="studio-button" onClick={a.copyScan}>
+                {s.scanCopy ? <Check size={18} /> : <Copy size={18} />}
+                {s.scanCopy ? "Copied" : "Copy"}
+              </button>
             </div>
           </div>
-        </section>
-      )}
+        )}
+      </div>
+    </>
+  );
 
-      {!customizing && (
-        <footer className="mono-footer">
-          <span>
-            <LockKeyhole size={16} />
-            Your details stay on this device.
-          </span>
-          <button onClick={() => changeMode(mode === "batch" ? "create" : "batch")}>
-            {mode === "batch" ? "Create one code" : "Batch creation"}
-            <ArrowRight size={14} />
+  return (
+    <>
+      <header className="studio-header">
+        <Brand onClick={() => go("create")} />
+        <nav aria-label="Main">
+          {[
+            ["create", "Make one", Plus],
+            ["batch", "Make several", Layers],
+            ["scan", "Scan", ScanLine],
+          ].map(([value, label, Icon]) => (
+            <button
+              type="button"
+              key={value}
+              aria-current={mode === value ? "page" : undefined}
+              onClick={() => go(value)}
+            >
+              <Icon size={18} aria-hidden="true" />
+              {label}
+            </button>
+          ))}
+          <button type="button" onClick={a.openLibrary}>
+            <Folder size={18} aria-hidden="true" />
+            My codes
+            {s.saved.length > 0 && <small>{s.saved.length}</small>}
           </button>
-          <a href="https://github.com/Clyvora/QRCODE/blob/main/LICENSE" target="_blank" rel="noreferrer">
-            Open source · MIT
-          </a>
-        </footer>
-      )}
+        </nav>
+        <ThemeToggle />
+      </header>
+
+      <div className={"studio-workspace is-" + view}>
+        <section className="studio-side" key={view}>
+          {view === "design"
+            ? customize
+            : view === "batch"
+              ? batch
+              : view === "scan"
+                ? scan
+                : create}
+        </section>
+        <Stage
+          state={s}
+          view={view}
+          onDesign={setColors}
+          onStyle={selectStyle}
+          onAllStyles={() => setStylesOpen(true)}
+        />
+      </div>
+
+      <footer className="studio-footer">
+        <p>What you put in a code stays on your device.</p>
+        <a href="https://www.clyvora.tech/">More from Clyvora</a>
+        <a href="https://github.com/Clyvora/QR-Studio" target="_blank" rel="noreferrer">
+          Source code
+        </a>
+      </footer>
+
       <Dialog
         open={stylesOpen}
         onClose={() => setStylesOpen(false)}
-        title="Find your starting point"
-        description={
-          MONO_STYLES.length + " black-and-white styles. Choose one, then make it yours."
-        }
+        title="Pick a style"
+        description="A style changes the shapes and the frame. Your colors and logo stay."
         size="lg"
       >
-        <label className="sr-only" htmlFor="mono-style-search">
-          Search styles
-        </label>
         <input
-          id="mono-style-search"
-          className="mono-search"
-          placeholder="Find a look…"
+          type="search"
+          className="style-search"
+          aria-label="Search styles"
+          placeholder="Search by name"
           value={styleSearch}
           onChange={(event) => setStyleSearch(event.target.value)}
         />
-        <div className="mono-style-filters" role="group" aria-label="Style collection">
-          {["all", "new", "clean", "dots", "frames", "captions"].map((category) => (
+        <div className="style-filters" role="group" aria-label="Kind of style">
+          {COLLECTIONS.map((category) => (
             <button
               key={category}
               type="button"
-              aria-pressed={styleCategory === category}
-              onClick={() => setStyleCategory(category)}
+              aria-pressed={collection === category}
+              onClick={() => setCollection(category)}
             >
-              {category === "all"
-                ? "All " + MONO_STYLES.length
-                : category.charAt(0).toUpperCase() + category.slice(1)}
+              {category.charAt(0).toUpperCase() + category.slice(1)}
             </button>
           ))}
         </div>
-        <div className="mono-style-library">
+        <div className="style-library">
           {visibleStyles.map((style) => (
             <StyleTile
               key={style.id}
               style={style}
+              design={design}
               active={design.preset === style.id}
               onClick={() => {
                 selectStyle(style);
@@ -715,7 +605,7 @@ export default function MonoStudio({ state: s, actions: a }) {
           ))}
         </div>
         {visibleStyles.length === 0 && (
-          <p className="mono-empty">No matching styles. Try another name or collection.</p>
+          <p className="style-none">No style with that name. Try another word.</p>
         )}
       </Dialog>
     </>

@@ -36,7 +36,7 @@ export const QR_TYPE_DEFS = [
         type: "select",
         options: [
           { value: "WPA", label: "WPA / WPA2 / WPA3" },
-          { value: "WEP", label: "WEP (legacy)" },
+          { value: "WEP", label: "WEP (old routers)" },
           { value: "nopass", label: "None (open network)" },
         ],
       },
@@ -123,12 +123,12 @@ export const QR_TYPE_DEFS = [
         type: "select",
         span: 2,
         options: [
-          { value: "geo", label: "Default maps app (geo: URI)" },
+          { value: "geo", label: "Default maps app" },
           { value: "osm", label: "OpenStreetMap link" },
           { value: "google", label: "Google Maps link" },
           { value: "apple", label: "Apple Maps link" },
         ],
-        hint: "geo: works on Android; map links work on every phone.",
+        hint: "The default maps app works on Android. Map links work on every phone.",
       },
     ],
   },
@@ -178,6 +178,10 @@ export function buildStudioPayload(type, values) {
   try {
     return { payload: buildPayload(type, toBuilderInput(type, values)), error: null };
   } catch (e) {
-    return { payload: null, error: { field: e.details?.field, message: e.message } };
+    const field = e.details?.field;
+    const label = QR_TYPE_MAP[type]?.fields.find((item) => item.name === field)?.label;
+    // Name the field the way the form does, not by its internal key.
+    const message = label ? e.message.replace(`"${field}"`, label) : e.message;
+    return { payload: null, error: { field, message } };
   }
 }

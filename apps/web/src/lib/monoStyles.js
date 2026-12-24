@@ -72,11 +72,15 @@ export const MONO_STYLES = definitions.map(
   }),
 );
 
+/** Apply the shapes, frame and caption of a style. Colors, logo and spacing stay as they are. */
 export function applyMonoStyle(current, style) {
   return {
     ...current,
-    ...style.design,
-    logo: current.logo,
+    preset: style.id,
+    moduleStyle: style.design.moduleStyle,
+    cornerStyle: style.design.cornerStyle,
+    cornerDotStyle: style.design.cornerDotStyle,
+    frame: style.design.frame,
     ecc: current.logo ? "H" : current.ecc,
     label: style.design.label ? current.label || style.design.label : "",
   };

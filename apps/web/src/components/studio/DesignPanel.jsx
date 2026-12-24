@@ -22,7 +22,7 @@ export function Section({ title, children, defaultOpen = true, aside }) {
     <section className="border-t border-zinc-200 first:border-t-0 dark:border-zinc-800/80">
       <div className="flex items-center justify-between">
         {filter ? (
-          <h2 className="py-3.5 text-[13px] font-semibold text-zinc-800">{title}</h2>
+          <h2 className="py-3.5 text-[13px] font-semibold text-zinc-800 dark:text-zinc-200">{title}</h2>
         ) : (
           <button
             type="button"
@@ -144,7 +144,7 @@ export function DesignPanel({ design, onChange, onNotice, sections = null }) {
       };
       if (design.ecc === "L" || design.ecc === "M") {
         patch.ecc = "H";
-        onNotice?.("Error correction raised to H so the code stays scannable with a logo.");
+        onNotice?.("Error correction is now H, so the code still scans with a logo on it.");
       }
       onChange({ ...design, ...patch });
     };
@@ -159,7 +159,7 @@ export function DesignPanel({ design, onChange, onNotice, sections = null }) {
           <div className="preset-library-tools">
             <Input
               aria-label="Search styles"
-              placeholder="Find a look…"
+              placeholder="Search by name"
               value={presetQuery}
               onChange={(event) => setPresetQuery(event.target.value)}
             />
@@ -179,7 +179,7 @@ export function DesignPanel({ design, onChange, onNotice, sections = null }) {
             </div>
             <p className="preset-current">
               {presets.find((preset) => preset.id === design.preset)?.name || "Custom"}{" "}
-              <span>· current style</span>
+              <span>is in use</span>
             </p>
           </div>
           <div
@@ -342,7 +342,7 @@ export function DesignPanel({ design, onChange, onNotice, sections = null }) {
                 </button>
               </p>
               <p className="muted text-xs">
-                PNG, JPEG, SVG or WebP · max 1 MB · stays on your device
+                PNG, JPEG, SVG or WebP, up to 1 MB. It stays on your device.
               </p>
               <input
                 ref={fileRef}
@@ -366,7 +366,7 @@ export function DesignPanel({ design, onChange, onNotice, sections = null }) {
                 />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{design.logo.name || "Logo"}</p>
-                  <p className="muted text-xs">Embedded locally</p>
+                  <p className="muted text-xs">Kept on your device</p>
                 </div>
                 <Button
                   size="icon-sm"
@@ -393,13 +393,13 @@ export function DesignPanel({ design, onChange, onNotice, sections = null }) {
                   max={3}
                   step={0.5}
                   value={design.logo.padding}
-                  format={(v) => `${v} mod`}
+                  format={(v) => `${v} squares`}
                   onChange={(v) => onChange({ ...design, logo: { ...design.logo, padding: v } })}
                 />
               </div>
               <Switch
                 label="Logo background"
-                description="A solid plate behind the logo keeps it legible."
+                description="Puts a solid shape behind the logo so it stands out."
                 checked={design.logo.background}
                 onChange={(v) => onChange({ ...design, logo: { ...design.logo, background: v } })}
               />
@@ -470,22 +470,22 @@ export function DesignPanel({ design, onChange, onNotice, sections = null }) {
                 value={design.ecc}
                 onChange={(v) => onChange({ ...design, ecc: v })}
                 options={[
-                  { value: "L", label: "L · 7%", title: "Low — smallest code" },
-                  { value: "M", label: "M · 15%", title: "Medium — good default" },
-                  { value: "Q", label: "Q · 25%", title: "Quartile" },
-                  { value: "H", label: "H · 30%", title: "High — best with logos" },
+                  { value: "L", label: "L 7%", title: "Low, smallest code" },
+                  { value: "M", label: "M 15%", title: "Medium, a good default" },
+                  { value: "Q", label: "Q 25%", title: "Quartile" },
+                  { value: "H", label: "H 30%", title: "High, best with logos" },
                 ]}
               />
               <p className="muted text-xs">
-                Higher levels survive damage and logos, but make the code denser.
+                A higher level still scans when part of the code is damaged or covered, but it needs more squares.
               </p>
             </div>
             <Slider
-              label="Quiet zone (margin)"
+              label="Margin"
               min={0}
               max={8}
               value={design.margin}
-              format={(v) => `${v} modules`}
+              format={(v) => `${v} squares`}
               onChange={(v) => onChange({ ...design, margin: v })}
             />
           </div>
