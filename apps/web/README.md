@@ -1,4 +1,16 @@
-# @qrcode/web
+<h1 align="center">QR Studio web app</h1>
+
+<p align="center">
+  <strong>The studio, and the dashboard for people who run their own server.</strong>
+</p>
+
+<p align="center">
+  <a href="https://qr.clyvora.tech/">Website</a>
+  ·
+  <a href="../../README.md">QR Studio</a>
+  ·
+  <a href="../api/README.md">Server</a>
+</p>
 
 The QRCODE web app: the **QR Studio** (static codes, no account, fully local), the **dashboard** (dynamic codes, analytics, campaigns, domains, API keys) and the **admin panel**.
 
