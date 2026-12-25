@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowDownToLine,
   Check,
@@ -78,6 +78,14 @@ export default function MonoStudio({ state: s, actions: a }) {
   const [collection, setCollection] = useState("all");
   const customizeRef = useRef(null);
   const doneRef = useRef(null);
+  const pendingFocus = useRef(null);
+  // Move focus as soon as the new screen mounts, not on a later frame that
+  // could steal focus from someone who already started editing a field.
+  useLayoutEffect(() => {
+    if (pendingFocus.current === "done") doneRef.current?.focus();
+    if (pendingFocus.current === "customize") customizeRef.current?.focus();
+    pendingFocus.current = null;
+  }, [customizing]);
   const { ready, reliability, mode, history, format, busy } = s;
   const { type, values, design, name } = s.project;
   const view = customizing ? "design" : mode;
@@ -86,13 +94,13 @@ export default function MonoStudio({ state: s, actions: a }) {
   const setColors = (patch) => a.change({ design: { ...design, ...patch } });
   const selectStyle = (style) => a.change({ design: applyMonoStyle(design, style) });
   const enterCustomize = () => {
+    pendingFocus.current = "done";
     setCustomizing(true);
     setTab("style");
-    requestAnimationFrame(() => doneRef.current?.focus());
   };
   const leaveCustomize = () => {
+    pendingFocus.current = "customize";
     setCustomizing(false);
-    requestAnimationFrame(() => customizeRef.current?.focus());
   };
   const go = (next) => {
     setCustomizing(false);

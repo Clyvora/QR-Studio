@@ -49,9 +49,14 @@ describe("Studio", () => {
     const user = userEvent.setup();
     renderStudio();
     await user.click(screen.getByRole("button", { name: "Customize", exact: true }));
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "Done customizing", exact: true }),
+    );
     const input = screen.getByLabelText("Code color");
     await user.clear(input);
+    expect(document.activeElement).toBe(input);
     await user.type(input, "#eeeeee");
+    expect(input.value).toBe("#eeeeee");
     await user.tab();
     expect(await screen.findByText("Review your design before sharing.")).toBeTruthy();
     expect(screen.getByText(/very low contrast/)).toBeTruthy();
@@ -71,6 +76,7 @@ describe("Studio", () => {
       }),
     );
     await user.click(screen.getByRole("button", { name: "Done customizing", exact: true }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Customize", exact: true }));
     expect(screen.getByLabelText("Website URL").value).toBe("https://example.com/keep-this");
     await user.click(screen.getByRole("button", { name: "Customize", exact: true }));
     expect(
