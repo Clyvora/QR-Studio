@@ -1,4 +1,16 @@
-# @qrcode/web
+<h1 align="center">QR Studio web app</h1>
+
+<p align="center">
+  <strong>The studio, and the dashboard for people who run their own server.</strong>
+</p>
+
+<p align="center">
+  <a href="https://qr.clyvora.tech/">Website</a>
+  ·
+  <a href="../../README.md">QR Studio</a>
+  ·
+  <a href="../api/README.md">Server</a>
+</p>
 
 The QRCODE web app: the **QR Studio** (static codes, no account, fully local), the **dashboard** (dynamic codes, analytics, campaigns, domains, API keys) and the **admin panel**.
 
@@ -47,6 +59,6 @@ src/
 
 | Variable          | Default                               | Purpose                          |
 | ----------------- | ------------------------------------- | -------------------------------- |
-| `VITE_REPO_URL`   | `https://github.com/Clyvora/QRCODE`  | GitHub links                     |
+| `VITE_REPO_URL`   | `https://github.com/Clyvora/QR-Studio`| GitHub links                     |
 | `VITE_DOCS_URL`   | repo `apps/docs` folder               | Documentation links              |
 | `QRCODE_API_URL` | `http://localhost:8080`               | Dev-server proxy target          |

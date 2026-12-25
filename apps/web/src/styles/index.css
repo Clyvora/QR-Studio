@@ -6,17 +6,30 @@
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Ember: the single accent colour. Used sparingly. */
-  --color-ember-50: #fff5ed;
-  --color-ember-100: #ffe8d5;
-  --color-ember-200: #ffcdaa;
-  --color-ember-300: #ffa973;
-  --color-ember-400: #ff8445;
-  --color-ember-500: #ff6a2b;
-  --color-ember-600: #ea4d12;
-  --color-ember-700: #c2390f;
-  --color-ember-800: #9a3014;
-  --color-ember-900: #7c2a14;
+  /* QR Studio teal: the single accent colour. The class names still say "ember". */
+  --color-ember-50: #eef7f7;
+  --color-ember-100: #d9ecec;
+  --color-ember-200: #b3dadb;
+  --color-ember-300: #8ccfd3;
+  --color-ember-400: #5fb0b5;
+  --color-ember-500: #12636a;
+  --color-ember-600: #0e5259;
+  --color-ember-700: #0b454b;
+  --color-ember-800: #09383c;
+  --color-ember-900: #072a2d;
+
+  /* Warm greys shared by the Clyvora apps. */
+  --color-zinc-50: #fbfaf7;
+  --color-zinc-100: #f3f2eb;
+  --color-zinc-200: #e6e5de;
+  --color-zinc-300: #d3d2c9;
+  --color-zinc-400: #a3a399;
+  --color-zinc-500: #6a6b64;
+  --color-zinc-600: #56574f;
+  --color-zinc-700: #42433d;
+  --color-zinc-800: #353630;
+  --color-zinc-900: #1f201d;
+  --color-zinc-950: #171816;
 
   --animate-fade-in: fade-in 0.25s ease-out both;
   --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -58,14 +71,14 @@
   }
   :root.dark {
     color-scheme: dark;
+    --color-ember-500: #2f8d95;
   }
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
   body {
-    @apply bg-white font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
-    font-feature-settings: "cv11", "ss01";
+    @apply bg-zinc-50 font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
   }
   ::selection {
     @apply bg-ember-500/25;

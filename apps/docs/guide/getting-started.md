@@ -26,15 +26,21 @@ Dynamic:  QR code ──► /r/menu ──► current destination (editable)
 
 ## Hosted Studio
 
-A static build of the Studio is published on GitHub Pages at <https://github.com/Clyvora/QRCODE/>. It is the same application with server features turned off: codes are generated and exported locally, but dynamic codes, accounts and analytics are not available. For those, run a QRCODE server. See [GitHub Pages](./github-pages) for how the deployment works.
+A static build of the Studio is published at <https://qr.clyvora.tech/studio>. It is the same application with server features turned off: codes are generated and exported locally, but dynamic codes, accounts and analytics are not available. For those, run a QRCODE server. See [Self-hosting](./self-hosting).
 
 ## Quick examples
 
 Generate an SVG in Node.js or the browser:
 
+Clone [QR Studio](https://github.com/Clyvora/QR-Studio) and install the package from that folder:
+
 ```bash
-npm install @qrcode/core
+npm install /path/to/QR-Studio/packages/core
 ```
+
+::: warning
+The packages are not published on npm. `@qrcode/core` and `@qrcode/react` on npm belong to another project.
+:::
 
 ```js
 import { generateQR } from "@qrcode/core";
@@ -45,8 +51,11 @@ const svg = await generateQR({ data: "https://example.com", format: "svg" });
 Generate codes from the terminal:
 
 ```bash
-npx @qrcode/cli generate https://example.com            # preview in the terminal
-npx @qrcode/cli wifi --ssid Cafe --password espresso -o wifi.png
+git clone https://github.com/Clyvora/QR-Studio.git
+cd QR-Studio
+npm ci
+node packages/cli/bin/qrcode.js generate https://example.com   # preview in the terminal
+node packages/cli/bin/qrcode.js wifi --ssid Cafe --password espresso -o wifi.png
 ```
 
 Run the full platform:

@@ -9,9 +9,15 @@
 
 QR content is never sent over the network. A logo URL you provide is loaded by the browser for PNG and PDF export; in Node.js, URLs are never fetched.
 
+Clone [QR Studio](https://github.com/Clyvora/QR-Studio) and install the package from that folder:
+
 ```bash
-npm install @qrcode/core
+npm install /path/to/QR-Studio/packages/core
 ```
+
+::: warning
+The packages are not published on npm. `@qrcode/core` and `@qrcode/react` on npm belong to another project.
+:::
 
 Requires Node.js 18+ (PNG and PDF output use `CompressionStream`) or a modern browser.
 

@@ -1,4 +1,16 @@
-# REST API with curl
+<h1 align="center">REST API with curl</h1>
+
+<p align="center">
+  <strong>The server API, one step at a time.</strong>
+</p>
+
+<p align="center">
+  <a href="../README.md">All examples</a>
+  ·
+  <a href="../../README.md">QR Studio</a>
+  ·
+  <a href="../../apps/api/openapi.yaml">API reference</a>
+</p>
 
 A walkthrough of the QRCODE REST API using nothing but `curl`. The full reference is the
 OpenAPI spec served by your server at `/api/v1/openapi.yaml` (source:
@@ -47,7 +59,7 @@ curl -s -X POST "$QRCODE/api/v1/qrcodes" \
 ```
 
 Encode `redirect_url` in the printed QR code (for example with
-`QRCODE generate http://localhost/r/menu -o menu.svg`). Scanners are redirected to the current
+`node packages/cli/bin/qrcode.js generate http://localhost/r/menu -o menu.svg`). Scanners are redirected to the current
 destination, with the UTM parameters appended.
 
 Save the id:

@@ -2,7 +2,7 @@ import { defineConfig } from "vitepress";
 
 const REPO = "https://github.com/Clyvora/QRCODE";
 
-// Served from the site root locally; the GitHub Pages build sets DOCS_BASE=/QRCODE/docs/.
+// Served from the site root locally; set DOCS_BASE (e.g. /docs/) to serve from a subdirectory.
 const base = process.env.DOCS_BASE || "/";
 
 export default defineConfig({
@@ -69,7 +69,6 @@ export default defineConfig({
           items: [
             { text: "Docker", link: "/guide/docker" },
             { text: "Self-hosting", link: "/guide/self-hosting" },
-            { text: "GitHub Pages", link: "/guide/github-pages" },
             { text: "Custom domains", link: "/guide/custom-domains" },
             { text: "Kubernetes", link: "/guide/kubernetes" },
             { text: "Security", link: "/guide/security" },
