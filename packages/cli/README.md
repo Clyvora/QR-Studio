@@ -1,4 +1,16 @@
-# @qrcode/cli
+<h1 align="center">@qrcode/cli</h1>
+
+<p align="center">
+  <strong>Create QR codes from the command line.</strong>
+</p>
+
+<p align="center">
+  <a href="../../README.md">QR Studio</a>
+  ·
+  <a href="../../apps/docs/guide/cli.md">Guide</a>
+  ·
+  <a href="../core/README.md">Core package</a>
+</p>
 
 Command-line tool for creating QR codes from URLs, Wi-Fi networks, contacts, email, SMS, locations and calendar events. It writes SVG, PNG or PDF files, or draws the code in the terminal.
 
@@ -6,15 +18,20 @@ Command-line tool for creating QR codes from URLs, Wi-Fi networks, contacts, ema
 - Supports presets, colors, module and corner styles, logos, labels and frames, and warns when a design may be hard to scan.
 - Suitable for scripts: output can go to stdout (`-o -`), exit codes are documented, and it never prompts when stdin is not a terminal.
 
-Built on [`@qrcode/core`](https://www.npmjs.com/package/@qrcode/core).
+Built on [`@qrcode/core`](../core/README.md).
 
 ## Installation
 
+This package is not published on npm. Run it from the QR Studio repository:
+
 ```bash
-npm install -g @qrcode/cli
-# or run without installing
-npx @qrcode/cli generate https://example.com
+git clone https://github.com/Clyvora/QR-Studio.git
+cd QR-Studio
+npm ci
+node packages/cli/bin/qrcode.js generate https://example.com
 ```
+
+The examples below use the short name `qrcode`. Replace it with `node packages/cli/bin/qrcode.js`.
 
 Requires Node.js 18 or newer.
 
@@ -180,4 +197,4 @@ Colour output follows the [`NO_COLOR`](https://no-color.org) convention.
 
 ## License
 
-MIT
+[MIT](LICENSE)

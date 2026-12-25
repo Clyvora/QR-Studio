@@ -1,17 +1,33 @@
-# @qrcode/sdk
+<h1 align="center">@qrcode/sdk</h1>
 
-This is a small JavaScript client for the [QRCODE](https://github.com/Clyvora/QRCODE) REST API. Use it to create dynamic QR codes, change where they point, group them into campaigns and read their anonymous scan analytics on your self-hosted QRCODE server.
+<p align="center">
+  <strong>A small JavaScript client for the QR Studio server.</strong>
+</p>
+
+<p align="center">
+  <a href="../../README.md">QR Studio</a>
+  ·
+  <a href="../../apps/docs/guide/sdk.md">Guide</a>
+  ·
+  <a href="../../examples/sdk-node/README.md">Example</a>
+  ·
+  <a href="../../apps/api/openapi.yaml">API</a>
+</p>
+
+This is a small JavaScript client for the [QRCODE](../../apps/api/README.md) REST API. Use it to create dynamic QR codes, change where they point, group them into campaigns and read their anonymous scan analytics on your self-hosted QRCODE server.
 
 - No dependencies. It's built on `fetch`.
 - Works in Node.js 18+, Bun, Deno and modern browsers.
 - Ships with TypeScript definitions (the library itself is plain JavaScript).
 
-> This SDK manages codes on a QRCODE server. To generate QR images, use [`@qrcode/core`](https://www.npmjs.com/package/@qrcode/core).
+> This SDK manages codes on a QRCODE server. To generate QR images, use [`@qrcode/core`](../core/README.md).
 
 ## Install
 
+This package is not published on npm. Clone [QR Studio](https://github.com/Clyvora/QR-Studio) and install it from that folder:
+
 ```bash
-npm install @qrcode/sdk
+npm install /path/to/QR-Studio/packages/sdk
 ```
 
 ## Quick start
@@ -21,12 +37,12 @@ To get an API key, open the QRCODE dashboard and go to **API keys → New key**.
 ```js
 import { QRCODE } from "@qrcode/sdk";
 
-const QRCODE = new QRCODE({
+const client = new QRCODE({
   baseUrl: "https://qr.example.com", // your QRCODE server
   apiKey: process.env.QRCODE_API_KEY, // "qrf_..."
 });
 
-const qr = await QRCODE.qrcodes.create({
+const qr = await client.qrcodes.create({
   name: "Website",
   kind: "dynamic",
   destination: "https://example.com",
@@ -35,13 +51,13 @@ const qr = await QRCODE.qrcodes.create({
 console.log(qr.redirect_url); // https://qr.example.com/r/abc123, the link to encode and print
 
 // Later: change the destination without reprinting anything.
-await QRCODE.qrcodes.update(qr.id, { destination: "https://example.com/summer-sale" });
+await client.qrcodes.update(qr.id, { destination: "https://example.com/summer-sale" });
 
-const stats = await QRCODE.qrcodes.analytics(qr.id, { range: "30d" });
+const stats = await client.qrcodes.analytics(qr.id, { range: "30d" });
 console.log(stats.totals.total_scans, stats.totals.unique_scans);
 ```
 
-Request and response bodies use the snake_case field names documented in the [API reference](https://github.com/Clyvora/QRCODE/blob/main/apps/api/openapi.yaml).
+Request and response bodies use the snake_case field names documented in the [API reference](../../apps/api/openapi.yaml).
 
 ## Options
 
@@ -78,7 +94,7 @@ new QRCODE({
 
 ```js
 // Dynamic code with password, expiry, UTM tags and a custom slug
-await QRCODE.qrcodes.create({
+await client.qrcodes.create({
   name: "Spring flyer",
   kind: "dynamic",
   destination: "https://shop.example.com/spring",
@@ -89,7 +105,7 @@ await QRCODE.qrcodes.create({
 });
 
 // Static code (the content is encoded directly; no redirect, no analytics)
-await QRCODE.qrcodes.create({
+await client.qrcodes.create({
   name: "Guest Wi-Fi",
   kind: "static",
   qr_type: "wifi",
@@ -97,10 +113,10 @@ await QRCODE.qrcodes.create({
 });
 
 // Disable a code temporarily
-await QRCODE.qrcodes.update(id, { status: "disabled" });
+await client.qrcodes.update(id, { status: "disabled" });
 
 // Iterate over everything
-for await (const qr of QRCODE.qrcodes.listAll({ kind: "dynamic" })) {
+for await (const qr of client.qrcodes.listAll({ kind: "dynamic" })) {
   console.log(qr.name, qr.scan_count);
 }
 ```
@@ -118,9 +134,9 @@ for await (const qr of QRCODE.qrcodes.listAll({ kind: "dynamic" })) {
 | `campaigns.analytics(id, { range? })`   | `GET /api/v1/campaigns/:id/analytics`    |
 
 ```js
-const summer = await QRCODE.campaigns.create({ name: "Summer Campaign", color: "#f59e0b" });
-await QRCODE.qrcodes.update(flyer.id, { campaign_id: summer.id });
-const report = await QRCODE.campaigns.analytics(summer.id, { range: "90d" });
+const summer = await client.campaigns.create({ name: "Summer Campaign", color: "#f59e0b" });
+await client.qrcodes.update(flyer.id, { campaign_id: summer.id });
+const report = await client.campaigns.analytics(summer.id, { range: "90d" });
 console.table(report.per_qrcode);
 ```
 
@@ -138,8 +154,8 @@ Available when the server runs with `QRCODE_FILE_UPLOADS=enabled`. A dynamic cod
 ```js
 import { openAsBlob } from "node:fs";
 
-const file = await QRCODE.files.upload(await openAsBlob("menu.pdf"), "menu.pdf");
-await QRCODE.qrcodes.create({ name: "Lunch menu", file_id: file.id });
+const file = await client.files.upload(await openAsBlob("menu.pdf"), "menu.pdf");
+await client.qrcodes.create({ name: "Lunch menu", file_id: file.id });
 ```
 
 ### Analytics, domains and server info
@@ -154,8 +170,8 @@ await QRCODE.qrcodes.create({ name: "Lunch menu", file_id: file.id });
 ### Low-level access
 
 ```js
-await QRCODE.request("GET", "/qrcodes", { query: { per_page: 5 } });
-for await (const item of QRCODE.paginate("/campaigns")) { /* ... */ }
+await client.request("GET", "/qrcodes", { query: { per_page: 5 } });
+for await (const item of client.paginate("/campaigns")) { /* ... */ }
 ```
 
 ## Errors
@@ -166,7 +182,7 @@ Failed requests throw a `QRCODEAPIError`:
 import { QRCODEAPIError } from "@qrcode/sdk";
 
 try {
-  await QRCODE.qrcodes.create({ name: "Bad", destination: "javascript:alert(1)" });
+  await client.qrcodes.create({ name: "Bad", destination: "javascript:alert(1)" });
 } catch (error) {
   if (error instanceof QRCODEAPIError) {
     error.status; // 422
@@ -187,4 +203,4 @@ Network failures use `status: 0` and `code: "network_error"`. Timeouts use `code
 
 ## License
 
-MIT
+[MIT](LICENSE)
