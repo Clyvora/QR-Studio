@@ -56,6 +56,6 @@ Set `QRCODE_REGISTRATION=closed`, or turn off **Open registration** under **Admi
 
 Yes. The REST API uses API keys and is described by an OpenAPI document at `/api/v1/openapi.yaml`. A JavaScript SDK is also available. See [REST API](./api).
 
-## Can QRCODE run on GitHub Pages?
+## Can QRCODE run on static hosting?
 
-Only the Studio. GitHub Pages serves static files, so the server features (accounts, dynamic codes, analytics) need a self-hosted QRCODE server. See [GitHub Pages](./github-pages).
+Only the Studio. Static hosting has no server, so the server features (accounts, dynamic codes, analytics) need a self-hosted QRCODE server. See [Installation](./installation).

@@ -9,7 +9,7 @@ function systemPrefersDark() {
 }
 
 export function ThemeProvider({ children }) {
-  const [theme, setThemeState] = useState(() => storage.get(KEY) || "light");
+  const [theme, setThemeState] = useState(() => storage.get(KEY) || "system");
   const [resolved, setResolved] = useState(() =>
     theme === "system" ? (systemPrefersDark() ? "dark" : "light") : theme,
   );
@@ -19,7 +19,7 @@ export function ThemeProvider({ children }) {
       const next = theme === "system" ? (systemPrefersDark() ? "dark" : "light") : theme;
       setResolved(next);
       document.documentElement.classList.toggle("dark", next === "dark");
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#09090b" : "#ffffff");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#171816" : "#fbfaf7");
     };
     apply();
     if (theme !== "system") return undefined;

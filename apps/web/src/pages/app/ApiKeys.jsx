@@ -3,6 +3,7 @@ import { KeyRound, Plus, Trash2, Copy, Check } from "lucide-react";
 import { api } from "../../lib/api.js";
 import { useAsync } from "../../hooks/useAsync.js";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle.js";
+import { REPO_URL } from "../../lib/config.js";
 import { formatDate, formatNumber, formatRelative } from "../../lib/format.js";
 import { Button } from "../../components/ui/Button.jsx";
 import { Field, Input } from "../../components/ui/Field.jsx";
@@ -108,8 +109,8 @@ export default function ApiKeys() {
   -H "Authorization: Bearer qrf_…"`}
         </pre>
         <p className="muted mt-3 text-xs">
-          Full reference: <a className="underline" href="/api/v1/openapi.yaml">OpenAPI specification</a>. Or use the JavaScript SDK:{" "}
-          <code className="font-mono">npm install @qrcode/sdk</code>.
+          Full reference: <a className="underline" href="/api/v1/openapi.yaml">OpenAPI specification</a>. Or use the{" "}
+          <a className="underline" href={`${REPO_URL}/tree/main/packages/sdk`}>JavaScript SDK</a>.
         </p>
       </div>
 

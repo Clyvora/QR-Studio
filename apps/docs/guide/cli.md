@@ -1,24 +1,29 @@
-# CLI: `QRCODE`
+# CLI: `qrcode`
 
-The `QRCODE` command generates QR codes from a terminal or script. It is built on [`@qrcode/core`](./core) and works offline.
+The `qrcode` command generates QR codes from a terminal or script. It is built on [`@qrcode/core`](./core) and works offline.
+
+The CLI is not published on npm. Run it from the QR Studio repository:
 
 ```bash
-npm install -g @qrcode/cli
-# or without installing
-npx @qrcode/cli generate https://example.com
+git clone https://github.com/Clyvora/QR-Studio.git
+cd QR-Studio
+npm ci
+node packages/cli/bin/qrcode.js generate https://example.com
 ```
+
+The examples below use the short name `qrcode`. Replace it with `node packages/cli/bin/qrcode.js`.
 
 Requires Node.js 18+.
 
 ## Examples
 
 ```bash
-QRCODE generate https://example.com                  # preview in the terminal
-QRCODE generate https://example.com --format svg     # writes ./qrcode.svg
-QRCODE generate https://example.com --output qr.svg  # format inferred from the extension
-QRCODE wifi --ssid HomeNetwork --password 'correct horse' -o wifi.png
-QRCODE --help
-QRCODE --version
+qrcode generate https://example.com                  # preview in the terminal
+qrcode generate https://example.com --format svg     # writes ./qrcode.svg
+qrcode generate https://example.com --output qr.svg  # format inferred from the extension
+qrcode wifi --ssid HomeNetwork --password 'correct horse' -o wifi.png
+qrcode --help
+qrcode --version
 ```
 
 ## Output destination
@@ -46,13 +51,13 @@ QRCODE --version
 | `location` | `--lat` + `--lng`, or `--address` | `--map geo\|osm\|google\|apple` |
 | `calendar` / `event` | `--title`, `--start` | `--end --all-day --location --description` (ISO 8601 dates) |
 
-Run `QRCODE help <command>` or `QRCODE <command> --help` for details.
+Run `qrcode help <command>` or `qrcode <command> --help` for details.
 
 ```bash
-QRCODE vcard --first Ada --last Lovelace --org "Analytical Engines" --email ada@example.com -o ada.svg
-QRCODE location --address "Eiffel Tower, Paris" --map osm
-QRCODE event --title "Launch party" --start 2026-05-01T18:00:00Z --end 2026-05-01T21:00:00Z -o launch.pdf
-echo "https://example.com" | QRCODE generate - -o qr.svg
+qrcode vcard --first Ada --last Lovelace --org "Analytical Engines" --email ada@example.com -o ada.svg
+qrcode location --address "Eiffel Tower, Paris" --map osm
+qrcode event --title "Launch party" --start 2026-05-01T18:00:00Z --end 2026-05-01T21:00:00Z -o launch.pdf
+echo "https://example.com" | qrcode generate - -o qr.svg
 ```
 
 ## Style and output options

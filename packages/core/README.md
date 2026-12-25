@@ -1,4 +1,16 @@
-# @qrcode/core
+<h1 align="center">@qrcode/core</h1>
+
+<p align="center">
+  <strong>QR codes as SVG, PNG and PDF for browsers and Node.js.</strong>
+</p>
+
+<p align="center">
+  <a href="../../README.md">QR Studio</a>
+  ·
+  <a href="../../apps/docs/guide/core.md">Guide</a>
+  ·
+  <a href="../../examples/node-basic/README.md">Example</a>
+</p>
 
 Deterministic QR code generation for browsers and Node.js, with SVG, PNG and PDF output. No runtime dependencies.
 
@@ -11,9 +23,13 @@ Deterministic QR code generation for browsers and Node.js, with SVG, PNG and PDF
 
 ## Installation
 
+This package is not published on npm. Clone [QR Studio](https://github.com/Clyvora/QR-Studio) and install it from that folder:
+
 ```bash
-npm install @qrcode/core
+npm install /path/to/QR-Studio/packages/core
 ```
+
+The package with this name on npm belongs to another project.
 
 Requires Node.js 18+ or a modern browser.
 
@@ -102,8 +118,8 @@ The analysis checks contrast, inverted colors, the quiet zone, pixel density, mi
 
 ## Documentation
 
-<https://github.com/Clyvora/QRCODE/docs/guide/core>
+Read the [core guide](../../apps/docs/guide/core.md).
 
 ## License
 
-MIT
+[MIT](LICENSE)

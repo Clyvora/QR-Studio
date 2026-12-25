@@ -54,7 +54,7 @@ export function Field({ label, hint, error, children, className, optional, id: p
       {label && (
         <Label htmlFor={id}>
           {label}
-          {optional && <span className="ml-1 font-normal text-zinc-400 dark:text-zinc-500">optional</span>}
+          {optional && <span className="muted ml-1 font-normal">optional</span>}
         </Label>
       )}
       {child}

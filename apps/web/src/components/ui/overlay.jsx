@@ -252,12 +252,12 @@ export function ToastProvider({ children }) {
     [toast],
   );
   const icons = { success: CircleCheck, danger: CircleAlert, info: Info };
-  const colors = { success: "text-zinc-900", danger: "text-zinc-900", info: "text-zinc-500" };
+  const colors = { success: "text-ember-500 dark:text-ember-300", danger: "text-red-600 dark:text-red-400", info: "text-zinc-500 dark:text-zinc-400" };
   return (
     <ToastContext.Provider value={value}>
       {children}
       {createPortal(
-        <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 p-4 sm:items-end">
+        <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 p-4">
           {toasts.map((t) => {
             const Icon = icons[t.tone];
             return (

@@ -1,6 +1,18 @@
-# @qrcode/react
+<h1 align="center">@qrcode/react</h1>
 
-React components and hooks for QR codes generated in the browser, built on [`@qrcode/core`](https://www.npmjs.com/package/@qrcode/core).
+<p align="center">
+  <strong>React components and hooks for QR codes made in the browser.</strong>
+</p>
+
+<p align="center">
+  <a href="../../README.md">QR Studio</a>
+  ·
+  <a href="../../apps/docs/guide/react.md">Guide</a>
+  ·
+  <a href="../../examples/react-vite/README.md">Example</a>
+</p>
+
+React components and hooks for QR codes generated in the browser, built on [`@qrcode/core`](../core/README.md).
 
 - Renders `<svg>` elements and supports server-side rendering.
 - Supports every core style option: colors, module and corner shapes, logos, frames, labels and presets.
@@ -9,9 +21,13 @@ React components and hooks for QR codes generated in the browser, built on [`@qr
 
 ## Installation
 
+This package is not published on npm. Clone [QR Studio](https://github.com/Clyvora/QR-Studio) and install it from that folder:
+
 ```bash
-npm install @qrcode/react
+npm install /path/to/QR-Studio/packages/core /path/to/QR-Studio/packages/react
 ```
+
+The package with this name on npm belongs to another project.
 
 Peer dependency: `react >= 17`.
 
@@ -102,13 +118,13 @@ function Checker({ value }) {
 ## Notes
 
 - SVG rendering works during SSR. PNG rendering and downloads need a browser.
-- Labels in PNG and PDF work in the browser. See the [core documentation](https://github.com/Clyvora/QRCODE/docs/guide/core#browser-and-node-js-differences) for Node.js limitations.
+- Labels in PNG and PDF work in the browser. See the [core documentation](../core/README.md#browser-and-nodejs) for Node.js limitations.
 - QR content is never sent over the network. Logos given as URLs are loaded by the browser only for PNG and PDF export.
 
 ## Documentation
 
-<https://github.com/Clyvora/QRCODE/docs/guide/react>
+Read the [React guide](../../apps/docs/guide/react.md).
 
 ## License
 
-MIT
+[MIT](LICENSE)

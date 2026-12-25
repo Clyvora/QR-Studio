@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { buildStudioPayload, QR_TYPE_DEFS } from "../src/lib/qrTypes.js";
 import { applyPreset, designToOptions, DEFAULT_DESIGN, normalizeDesign } from "../src/lib/design.js";
+import { MONO_STYLES, applyMonoStyle } from "../src/lib/monoStyles.js";
 import { codeFormToBody, initialCodeForm } from "../src/components/CodeForm.jsx";
 
 describe("buildStudioPayload", () => {
@@ -25,6 +26,7 @@ describe("buildStudioPayload", () => {
 
   it("reports the invalid field", () => {
     expect(buildStudioPayload("wifi", { ssid: "x", encryption: "WPA" }).error.field).toBe("password");
+    expect(buildStudioPayload("wifi", { ssid: "", encryption: "WPA" }).error.message).toMatch(/^Network name \(SSID\)/);
     expect(buildStudioPayload("url", { url: "javascript:alert(1)" }).error.field).toBe("url");
   });
 
@@ -69,6 +71,13 @@ describe("design", () => {
     });
     expect(opts.background).toBe("transparent");
     expect(opts.logo.background).toBe("#ffffff");
+  });
+
+  it("keeps the chosen colors, logo and margin when a style is applied", () => {
+    const current = { ...DEFAULT_DESIGN, foreground: "#12636a", background: "#f3e27a", margin: 6, logo: { src: "x" } };
+    const next = applyMonoStyle(current, MONO_STYLES.find((style) => style.id === "mono-spot"));
+    expect(next).toMatchObject({ preset: "mono-spot", moduleStyle: "dots", frame: "banner", label: "SCAN ME" });
+    expect(next).toMatchObject({ foreground: "#12636a", background: "#f3e27a", margin: 6, logo: current.logo, ecc: "H" });
   });
 
   it("normalizes bad input", () => {

@@ -1,4 +1,16 @@
-# QRCODE server
+<h1 align="center">QR Studio server</h1>
+
+<p align="center">
+  <strong>The optional Go server for dynamic codes, redirects and analytics.</strong>
+</p>
+
+<p align="center">
+  <a href="../../README.md">QR Studio</a>
+  ·
+  <a href="openapi.yaml">API reference</a>
+  ·
+  <a href="../../apps/docs/guide/self-hosting.md">Self-hosting</a>
+</p>
 
 The Go server that provides the REST API (`/api/v1`), redirects for dynamic codes (`/r/{slug}`), analytics and, optionally, the built web app.
 

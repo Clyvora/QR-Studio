@@ -100,7 +100,7 @@ export default function Studio() {
       await action();
       if (success) toast.success(success);
     } catch (err) {
-      toast.error("Something needs attention", { description: err.message });
+      toast.error("That didn’t work", { description: err.message });
     }
   };
 
@@ -155,7 +155,7 @@ export default function Studio() {
 
   const batchCodes = async () => {
     setBusy(true);
-    setBatchProgress("Preparing batch…");
+    setBatchProgress("Preparing…");
     await attempt(async () => {
       const rows = parseBatch(batch);
       if (!rows.length) throw new Error("Add at least one row.");
@@ -227,7 +227,7 @@ export default function Studio() {
   };
 
   return (
-    <div className="mono-app">
+    <div className="studio-app">
       <MonoStudio
         state={{
           project,
@@ -299,6 +299,7 @@ export default function Studio() {
         accept="application/json,.json"
         ref={importRef}
         className="sr-only"
+        tabIndex={-1}
         aria-label="Import project"
         onChange={(event) => {
           importProject(event.target.files?.[0]);
@@ -310,36 +311,35 @@ export default function Studio() {
         open={saveOpen}
         onClose={() => setSaveOpen(false)}
         title="Save on this device"
-        description="This saves the code’s content and design in this browser. Wi-Fi passwords and contact details are included if you entered them."
+        description="The content and design are kept in this browser, including any Wi-Fi password or contact details you entered."
         footer={
           <>
-            <button className="studio-dialog-button" onClick={() => setSaveOpen(false)}>
+            <button className="studio-button" onClick={() => setSaveOpen(false)}>
               Cancel
             </button>
-            <button className="studio-dialog-button primary" onClick={save}>
+            <button className="studio-button is-primary" onClick={save}>
               Save code
             </button>
           </>
         }
       >
         <p className="text-sm">
-          Your library holds your latest 12 saved codes. Download a project file to keep a separate
-          copy.
+          Your last 12 codes are kept. Save a project file if you want to hold on to one for longer.
         </p>
       </Dialog>
       <Dialog
         open={libraryOpen}
         onClose={() => setLibraryOpen(false)}
         title="My codes"
-        description="Saved in this browser. Clearing browser data removes this library."
+        description="These are kept in this browser. They disappear when you clear your browser data."
         size="lg"
       >
         <div className="saved-codes">
           {!saved.length && (
             <div className="library-empty">
               <Folder size={30} />
-              <strong>Your collection starts here.</strong>
-              <p>Save a code to find it here next time.</p>
+              <strong>No saved codes yet</strong>
+              <p>Choose “Save to my codes” and it will show up here.</p>
             </div>
           )}
           {saved.map((entry, index) => (
@@ -353,7 +353,7 @@ export default function Studio() {
               />
               <div>
                 <strong>{entry.name}</strong>
-                <small>{QR_TYPE_MAP[entry.type].label}</small>
+                <small>{entry.type === "url" ? "Link" : QR_TYPE_MAP[entry.type].label}</small>
               </div>
               <button
                 onClick={() => {
@@ -362,11 +362,13 @@ export default function Studio() {
                   setMode("create");
                   setTouched({});
                 }}
+                className="studio-round"
                 aria-label={"Open " + entry.name}
               >
                 <ArrowRight size={16} />
               </button>
               <button
+                className="studio-round"
                 aria-label={"Remove " + entry.name}
                 onClick={() =>
                   attempt(async () => {

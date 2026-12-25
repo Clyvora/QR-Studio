@@ -94,7 +94,8 @@ const DEV_TABS = [
     id: "core",
     label: "Core",
     icon: Package,
-    code: `npm install @qrcode/core
+    code: `git clone ${REPO_URL}
+npm install ./QR-Studio/packages/core
 
 import { generateQR } from "@qrcode/core";
 
@@ -109,7 +110,8 @@ const svg = await generateQR({
     id: "react",
     label: "React",
     icon: Atom,
-    code: `npm install @qrcode/react
+    code: `git clone ${REPO_URL}
+npm install ./QR-Studio/packages/core ./QR-Studio/packages/react
 
 import { QRCode } from "@qrcode/react";
 
@@ -121,18 +123,20 @@ export default function App() {
     id: "cli",
     label: "CLI",
     icon: Terminal,
-    code: `npm install -g @qrcode/cli
+    code: `git clone ${REPO_URL}
+cd QR-Studio
+npm ci
 
-qrcode generate https://example.com --output qr.svg
-qrcode wifi --ssid "Cafe" --password "espresso" -o wifi.png
-qrcode vcard --first Ada --last Lovelace --email ada@example.com`,
+node packages/cli/bin/qrcode.js generate https://example.com --output qr.svg
+node packages/cli/bin/qrcode.js wifi --ssid "Cafe" --password "espresso" -o wifi.png
+node packages/cli/bin/qrcode.js vcard --first Ada --last Lovelace --email ada@example.com`,
   },
   {
     id: "docker",
     label: "Self-host",
     icon: Container,
     code: `git clone ${REPO_URL}
-cd QRCODE
+cd QR-Studio
 docker compose up -d
 
 # → http://localhost`,
@@ -155,7 +159,7 @@ const FEATURES = [
   { icon: Palette, title: "QR designer", text: "Colors, shapes, logos, frames and presets." },
   { icon: ChartColumn, title: "Analytics", text: "Anonymous, self-hosted scan statistics." },
   { icon: Zap, title: "REST API", text: "Documented with OpenAPI, API-key auth." },
-  { icon: Package, title: "NPM packages", text: "Zero-dependency core library." },
+  { icon: Package, title: "JavaScript packages", text: "Zero-dependency core library." },
   { icon: Terminal, title: "CLI", text: "Generate codes offline from your terminal." },
   { icon: Atom, title: "React components", text: "Drop-in <QRCode /> and hooks." },
   { icon: Container, title: "Docker", text: "One command to run the full platform." },

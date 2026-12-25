@@ -2,14 +2,20 @@
 
 QRCODE is a monorepo of components that can be used independently. Install only the parts you need.
 
-## npm packages
+## JavaScript packages
+
+Clone [QR Studio](https://github.com/Clyvora/QR-Studio) and install a package from that folder. Replace `/path/to` with the place where you cloned it.
+
+::: warning
+The packages are not published on npm. `@qrcode/core` and `@qrcode/react` on npm belong to another project.
+:::
 
 | Package | Install | Requirements |
 | --- | --- | --- |
-| [`@qrcode/core`](./core) | `npm install @qrcode/core` | Node.js 18+ or a modern browser |
-| [`@qrcode/react`](./react) | `npm install @qrcode/react` | React 17+ |
-| [`@qrcode/cli`](./cli) | `npm install -g @qrcode/cli` | Node.js 18+ |
-| [`@qrcode/sdk`](./sdk) | `npm install @qrcode/sdk` | Any runtime with `fetch` (Node.js 18+, Deno, Bun, browsers) |
+| [`@qrcode/core`](./core) | `npm install /path/to/QR-Studio/packages/core` | Node.js 18+ or a modern browser |
+| [`@qrcode/react`](./react) | `npm install /path/to/QR-Studio/packages/core /path/to/QR-Studio/packages/react` | React 17+ |
+| [`@qrcode/cli`](./cli) | [Run it from the repository](./cli) | Node.js 18+ |
+| [`@qrcode/sdk`](./sdk) | `npm install /path/to/QR-Studio/packages/sdk` | Any runtime with `fetch` (Node.js 18+, Deno, Bun, browsers) |
 
 All packages are ES modules with TypeScript definitions and require no build step. `@qrcode/core` has no runtime dependencies.
 
@@ -64,4 +70,4 @@ npm install
 VITE_STATIC_ONLY=true npm run build
 ```
 
-`VITE_STATIC_ONLY=true` disables all server features. Without it, the app looks for a server at `/api/v1` and hides the dashboard if none responds. Set `VITE_BASE` when the app is served from a subdirectory (for example `VITE_BASE=/QRCODE/`). The app uses client-side routing, so configure the host to serve `index.html` for unknown paths. [GitHub Pages](./github-pages) describes a working setup.
+`VITE_STATIC_ONLY=true` disables all server features. Without it, the app looks for a server at `/api/v1` and hides the dashboard if none responds. Set `VITE_BASE` when the app is served from a subdirectory (for example `VITE_BASE=/QRCODE/`). The app uses client-side routing, so configure the host to serve `index.html` for unknown paths.
